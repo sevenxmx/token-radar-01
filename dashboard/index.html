@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="pulse"></span>Token Radar</div>
+  <div class="mastmeta" id="meta"></div>
+</header>
+<main>
+  <section class="intro">
+    <h1 id="headline"></h1>
+    <p id="lede"></p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="watch" aria-label="Five worth watching">
+    <div class="watchhead">
+      <h2>Five worth watching</h2>
+      <p>The top of the board, with one line each on why it ranks there.</p>
+    </div>
+    <div class="cards" id="top5"></div>
+  </section>
+
+  <section class="risers" aria-label="Fastest risers">
+    <div class="riserhead">
+      <h2>Fastest risers this week</h2>
+      <p>TVL growth alone does not make a launch — but it is where the board moves first.</p>
+    </div>
+    <ol class="riserlist" id="risers"></ol>
+  </section>
+
+  <section class="how" id="how"></section>
+
+  <section class="filters">
+    <label>Search <input id="q" type="search" placeholder="Name, category or chain"></label>
+    <label>Category <select id="cat"><option value="">All categories</option></select></label>
+    <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+    <label>Showing
+      <select id="tab">
+        <option value="pre">Pre-token board</option>
+        <option value="live">Issued tokens, for comparison</option>
+      </select>
+    </label>
+    <label>Sort by
+      <select id="sort">
+        <option value="rank">Implied value</option>
+        <option value="tvl">TVL</option>
+        <option value="growth">7-day growth</option>
+        <option value="age">Age with no token</option>
+      </select>
+    </label>
+    <span class="shown" id="shown"></span>
+  </section>
+
+  <section id="detail" class="detail" hidden></section>
+
+  <div id="boardwrap">
+    <table class="grid">
+      <thead><tr>
+        <th data-k="rank">Rank</th><th>Protocol</th>
+        <th data-k="tvl">TVL</th><th data-k="growth">7d</th><th data-k="age">Age</th>
+        <th data-k="rank">Implied value</th><th>Why it ranks here</th><th>Token</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div id="livewrap" hidden>
+    <p class="livenote" id="livenote"></p>
+    <table class="grid">
+      <thead><tr>
+        <th>Token</th><th>Category</th>
+        <th>TVL</th><th>Market cap</th><th>Market cap per $1 TVL</th><th>7d</th>
+      </tr></thead>
+      <tbody id="liverows"></tbody>
+    </table>
+  </div>
+
+  <footer class="note">
+    <p>Implied value is this radar's model, not a promise: a protocol may never issue a token, and a token it does issue may be worth far more or far less. Farm steps are a plan, not advice; never pay to claim an airdrop.</p>
+    <p id="source"></p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
